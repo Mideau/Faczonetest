@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FacsZone — Vos cours de médecine, simplement.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --blue: #1E3A8A;
+    --blue-deep: #142766;
+    --blue-ink: #0B1B3D;
+    --emerald: #10B981;
+    --emerald-deep: #059669;
+    --cream: #FAF8F3;
+    --cream-warm: #F4EFE3;
+    --paper: #FFFFFF;
+    --ink: #0B1B3D;
+    --ink-2: #3B4A6B;
+    --ink-3: #6B7691;
+    --line: #E6E1D3;
+    --line-soft: #EFEAD9;
+    --badge-cours: #1E3A8A;
+    --badge-td: #10B981;
+    --badge-tp: #B45309;
+    --badge-annales: #7C3AED;
+    --shadow-sm: 0 1px 2px rgba(11,27,61,.04), 0 1px 1px rgba(11,27,61,.03);
+    --shadow-md: 0 4px 16px rgba(11,27,61,.06), 0 2px 4px rgba(11,27,61,.04);
+    --shadow-lg: 0 24px 60px -20px rgba(11,27,61,.18), 0 8px 24px -8px rgba(11,27,61,.08);
+    --shadow-hover: 0 32px 80px -24px rgba(30,58,138,.28), 0 12px 32px -8px rgba(30,58,138,.12);
+  }
+
+  * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+  html, body { margin: 0; padding: 0; background: var(--cream); color: var(--ink); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+  body { min-height: 100vh; }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; }
+
+  /* subtle warm overlay */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background: radial-gradient(1200px 800px at 100% 0%, rgba(16,185,129,.04), transparent 60%);
+  }
+
+  #app { position: relative; z-index: 1; }
+
+  /* Page transition */
+  .page-fade {
+    animation: pageIn .42s cubic-bezier(.2,.7,.2,1) both;
+  }
+  @keyframes pageIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Utility */
+  .container { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+  @media (max-width: 720px) { .container { padding: 0 20px; } }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #d8d2c2; border-radius: 8px; }
+  ::-webkit-scrollbar-thumb:hover { background: #c4bda9; }
+
+  /* Selection */
+  ::selection { background: #1E3A8A; color: white; }
+
+  /* Hide scrollbars for horizontal rails */
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { scrollbar-width: none; }
+</style>
+</head>
+<body>
+<template id="__bundler_thumbnail" data-bg-color="#FAF8F3">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#FAF8F3"/>
+    <g transform="translate(600 400)">
+      <g transform="translate(-160 -160) scale(5)">
+        <circle cx="32" cy="34" r="18" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="2.5"/>
+        <path d="M44 36 C 48 36, 50 40, 50 44 L 50 50" stroke="#1E3A8A" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        <circle cx="50" cy="52.5" r="2.6" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="2"/>
+        <rect x="28.5" y="24" width="7" height="20" rx="1.4" fill="#10B981"/>
+        <rect x="22" y="30.5" width="20" height="7" rx="1.4" fill="#10B981"/>
+        <path d="M10 18 L 32 9 L 54 18 L 32 27 Z" fill="#1E3A8A"/>
+        <path d="M20 22 L 20 30 Q 32 35, 44 30 L 44 22" stroke="#1E3A8A" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <path d="M12 19 L 12 27" stroke="#1E3A8A" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="12" cy="28.6" r="1.8" fill="#1E3A8A"/>
+      </g>
+    </g>
+  </svg>
+</template>
+<div id="app"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="data.jsx"></script>
+<script type="text/babel" src="ui.jsx"></script>
+<script type="text/babel" src="pages.jsx"></script>
+<script type="text/babel" src="app.jsx"></script>
+</body>
+</html>
